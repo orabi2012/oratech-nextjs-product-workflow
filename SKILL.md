@@ -2,7 +2,7 @@
 name: oratech-nextjs-product-workflow
 description: Use when planning, scaffolding, building a step of, or reviewing a product on Next.js + NestJS + Prisma/PostgreSQL, especially bilingual RTL/LTR (Arabic/English). Triggers include "plan a product", "technical plan", "scaffold the project", "implement the next step", "review this feature/PR", "add Arabic/RTL support", "deploy to a server", "cut a release", "hand over to a client". Not for isolated Next.js/React questions or other stacks (Express, Angular, Drizzle, TypeORM, non-web).
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Next.js product workflow
@@ -43,7 +43,7 @@ Apply a pattern only when its premise matches the project. Preserve established 
 
 ## Delegation (optional)
 
-Follow the implementation mode chosen at project start (step 4 above); with no recorded choice, implement directly. When the developer chooses delegation, guide them through [delegation setup](references/delegation.md): pick `codex-delegate`, `claude-delegate`, or `copilot-delegate` from [delegate-skills](https://github.com/amElnagdy/delegate-skills), install it if missing, and check that its CLI is installed and signed in. Then brief the implementer with [the implementer brief](assets/implementer-brief-template.md). If setup cannot be completed, say so and offer to implement directly. Always review the diff and run the checks yourself ([review step](references/step-loop.md#3-test)). A delegated implementer never commits, pushes, or deploys; the orchestrator commits in stage 6, after the test, simplify and re-test stages.
+Follow the implementation mode chosen at project start (step 4 above); with no recorded choice, implement directly. When the developer chooses delegation, follow [delegation](references/delegation.md): confirm the matching `codex-delegate`, `claude-delegate`, or `copilot-delegate` skill the developer has reviewed and installed is present and its CLI is signed in, using read-only checks only. Never install, update, or fetch a delegate skill or CLI yourself; installation is the developer's step, described in the README. Then brief the implementer with [the implementer brief](assets/implementer-brief-template.md). If a check fails, say which one and offer to implement directly. Always review the diff and run the checks yourself ([review step](references/step-loop.md#3-test)). A delegated implementer never commits, pushes, or deploys; the orchestrator commits in stage 6, after the test, simplify and re-test stages.
 
 ## Use context efficiently
 

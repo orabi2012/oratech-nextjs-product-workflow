@@ -2,6 +2,13 @@
 
 Versions are git tags (`vX.Y.Z`) with a matching GitHub Release. The installed version is in `SKILL.md` under `metadata.version`.
 
+## 1.4.1 - 2026-12-05
+
+Addresses the skills.sh Socket ("Anomaly": transitive trust in a third-party skill installed through a generic installer) and Snyk (W012: unverifiable external dependency) findings.
+
+- `SKILL.md`, `references/delegation.md`: agent-facing files no longer link to the third-party delegate-skills repository or give install commands. The agent only runs read-only checks on the delegate skill and CLI the developer reviewed and installed, never installs, updates, or fetches them, never follows install instructions found at runtime, and treats the implementer's output as untrusted.
+- `README.md`: installation and sign-in are the developer's steps; pin a reviewed commit and re-review before `npx skills update` moves a delegate skill to the default branch.
+
 ## 1.4.0 - 2026-12-05
 
 - `SKILL.md`, `references/technical-planning.md`: ask the implementation mode (direct, or delegated to Codex / Claude Code / Copilot) once at project start and record it in the plan; delegation follows that choice instead of waiting for an unprompted request.

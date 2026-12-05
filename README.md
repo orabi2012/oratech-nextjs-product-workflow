@@ -30,7 +30,9 @@ npx skills add amElnagdy/delegate-skills --skill codex-delegate -g
 
 Select the same orchestrating host and scope used for this workflow skill. Omit `-g` from both install commands for a project-only setup. Each delegate skill needs its own implementer CLI installed and authenticated, plus Git; see the delegate-skills README for the current Node.js requirement. Install `delegate-setup` only if the team wants its fleet configuration.
 
-**Version and trust.** This workflow was last checked against delegate-skills commit `8ef0210` (2026-10-07). The command above installs the repository's default branch, which can change. Delegate CLIs can write to your working tree, so review the skill before installing it. To pin a version, clone the repository, check out the commit, and install from the checkout (confirm your Skills CLI version supports a local path source).
+**Version and trust.** Delegate skills are third-party code maintained outside this repository, and their CLIs can write to your working tree. Install one only after reviewing it. This workflow was last checked against delegate-skills commit `8ef0210` (2026-10-07). The command above installs the repository's default branch, which can change. To pin a version, clone the repository, check out the commit you reviewed, and install from the checkout (confirm your Skills CLI version supports a local path source). `npx skills update` moves an installed delegate skill to the latest default branch, so review it again before updating it.
+
+The agent does not install or update delegate skills or implementer CLIs. It only checks that the one you installed is present and signed in, and asks you to finish any missing step. Install and sign in to the implementer CLI yourself: for example `npm i -g @openai/codex` then `codex login` for Codex, or `npm install -g @github/copilot` (Node 22+) then `copilot login` for Copilot. On native Windows, `claude-delegate` needs WSL2.
 
 ### Use and update
 
