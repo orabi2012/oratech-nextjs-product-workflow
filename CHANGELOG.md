@@ -2,6 +2,23 @@
 
 Versions are git tags (`vX.Y.Z`) with a matching GitHub Release. The installed version is in `SKILL.md` under `metadata.version`.
 
+## 1.3.0 - 2026-12-05
+
+Lessons from a full product build (public catalogue, staff workflow, member area, SSO, client handover), generalised.
+
+- New `references/testing.md`: guard tests that fail when a new route, page or query skips a cross-cutting rule (visibility predicate, public-route allowlist, no-store list, IDOR table, log sentinels, sweep route table, source scans, bundle guard, security record checker), and Playwright run discipline (build first, never beside a dev server, one run at a time, CSP fixture, page × role × width sweeps, locator traps, time-dependent data).
+- `references/security-checklist.md`: `__Host-` cookies, NFC password length, forced and signed-in password change, one-time recovery codes, roles never from SSO claims, enforced CSP with nonce and report endpoint, HSTS per request, `x-middleware-rewrite` leak, `X-Forwarded-For` through Next.js rewrites, `no-store` by default and conditional headers dropped on personal routes, per-user data after hydration, outbound host checks, CI audit / secret scan / dependency PRs / image scan, `overrides` lockfile procedure, container hygiene tests.
+- `references/architecture.md`: Node type stripping limits for shared `.ts`, imports outside the `tsc` root, outbox for mail, notification slots, Serializable retry on adapter write conflicts, loaded filter context, seed suppression, local-day grouping of zone-less timestamps, spreadsheet import template and export/re-import by ID.
+- `references/web-ui.md`: Arabic count helper, filters vs presentation parameters, submit-to-apply when searches are logged, `pushState` and Back, full page load after session changes, polling, MUI RTL and CSP traps, SVG `text-anchor` in RTL, one focus-ring mechanism, dark theme from a cookie with role vs fixed tokens, disabled look, phone controls, keeping large modules off public pages, prototype-first.
+- `references/step-loop.md`: dev-server and reinstall clashes, delegated implementer stops and orphaned servers, targeted vs full browser regression, keep the instruction file for rules and lessons rather than a per-step log.
+- `references/engineering-standards.md`: decline the reset `migrate dev` offers for a modified old migration.
+- `assets/implementer-brief-template.md`: ports and registry access in the Environment section.
+
+## 1.2.0 - 2026-11-25
+
+- `references/step-loop.md`: every step now runs plan, build, test, simplify, re-test, commit, next. Added the Simplify and Re-test stages and a Commit stage (one commit per step, authored by the user's own git identity, files staged by name, no push unless asked).
+- `SKILL.md`: route table, delegation note and completion text follow the new cycle; a delegated implementer still never commits, the orchestrator does.
+
 ## 1.1.0 - 2026-10-27
 
 - `references/deployment.md`: added the developer-operated server (staging) section, the client-owned production and handover section (release by tag, deploy by digest, client package, setup and update scripts, rehearsal), and the owner step-by-step walk-through.

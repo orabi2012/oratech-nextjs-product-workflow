@@ -20,7 +20,7 @@ Go through only what the diff touches.
 - **Dependencies:** each new package is justified; lockfile changes match `package.json`.
 - **Docs:** plan, spec, and README match the code.
 
-Run the [verification ladder](step-loop.md#4-review-and-verify) yourself. Do not rely on CI or the author's report alone.
+Run the [verification ladder](step-loop.md#3-test) yourself. Do not rely on CI or the author's report alone.
 
 ## 3. Report
 

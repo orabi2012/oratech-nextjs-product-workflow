@@ -20,7 +20,7 @@ The checkable list lives in [the security checklist](security-checklist.md); wal
 
 ## Data and performance
 
-- Add forward-only Prisma migrations. Never edit an applied migration or run a development reset against valuable data.
+- Add forward-only Prisma migrations. Never edit an applied migration or run a development reset against valuable data. When `prisma migrate dev` reports an old migration as modified and offers a reset, decline and apply new migrations with `prisma migrate deploy`; a development start script can run `migrate deploy` automatically.
 - Use transactions for related writes. Handle unique conflicts and concurrency explicitly where a race is plausible.
 - Push filtering, sorting, and pagination to the database. Batch related reads to avoid N+1 queries and add indexes for important query paths.
 - Bound concurrency for large independent batches; make jobs resumable or retryable when failure has lasting effects.

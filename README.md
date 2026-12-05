@@ -2,7 +2,7 @@
 
 A reusable agent skill for planning, scaffolding, building, and reviewing products that use Next.js, NestJS, Prisma, and PostgreSQL. It also covers bilingual interfaces with RTL and LTR layouts.
 
-License: [MIT](LICENSE). Last reviewed: 2026-10.
+License: [MIT](LICENSE). Last reviewed: 2026-12.
 
 ## Installation
 
@@ -85,7 +85,8 @@ For a new project, the suggested plan location is `docs/technical-plan.md` in th
 | [references/architecture.md](references/architecture.md) | Application, data, and integration decisions |
 | [references/engineering-standards.md](references/engineering-standards.md) | Security, API, data, and operational standards |
 | [references/web-ui.md](references/web-ui.md) | Next.js UI and bilingual RTL/LTR behavior |
-| [references/step-loop.md](references/step-loop.md) | Feature stages, spec rules, and verification ladder |
+| [references/testing.md](references/testing.md) | Guard tests that enforce cross-cutting rules, and Playwright run discipline |
+| [references/step-loop.md](references/step-loop.md) | Seven-stage cycle (plan, build, test, simplify, re-test, commit, next), spec rules, verification ladder |
 | [references/review.md](references/review.md) | Review workflow and report format |
 | [references/security-checklist.md](references/security-checklist.md) | Checkable security items |
 | [references/deployment.md](references/deployment.md) | Container, environment, release and client-handover decisions |

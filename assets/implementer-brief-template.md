@@ -30,7 +30,8 @@ Use this template only when the user or repository workflow calls for delegation
 ## Environment
 - Package manager and installed dependencies: <facts>
 - Commands and test database: <exact commands>
-- Server or browser constraints: <facts, if any>
+- Server or browser constraints: <ports this run may use (never the user's dev ports), whether the dev server is running, one browser run at a time; stop every server you start>
+- Network: <whether the implementer's sandbox can reach the package registry; install new packages before delegating and say so here>
 - Supported locales, direction, and translation conventions: <facts, if applicable>
 
 ## Security notes
