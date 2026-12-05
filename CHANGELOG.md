@@ -2,6 +2,12 @@
 
 Versions are git tags (`vX.Y.Z`) with a matching GitHub Release. The installed version is in `SKILL.md` under `metadata.version`.
 
+## 1.4.0 - 2026-12-05
+
+- `SKILL.md`, `references/technical-planning.md`: ask the implementation mode (direct, or delegated to Codex / Claude Code / Copilot) once at project start and record it in the plan; delegation follows that choice instead of waiting for an unprompted request.
+- `assets/technical-plan-template.md`, `references/step-loop.md`: record and follow the chosen implementation mode.
+- New `references/delegation.md`: guides the developer from choosing `codex-delegate`, `claude-delegate`, or `copilot-delegate` through installing the skill, checking that its CLI is installed and signed in, and the WSL2 requirement for `claude-delegate` on Windows, to using it in each step.
+
 ## 1.3.0 - 2026-12-05
 
 Lessons from a full product build (public catalogue, staff workflow, member area, SSO, client handover), generalised.

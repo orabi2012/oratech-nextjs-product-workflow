@@ -21,6 +21,7 @@ Ask adaptively, not as a fixed questionnaire. A useful opening is: **Who will us
 - **Integrations:** Which external systems are required? Who owns credentials and retry or failure handling?
 - **Languages:** Which two locales are supported, which is the default, and must both cover interface copy, content, email, and SEO? What should happen when a translation is missing? Confirm which locale uses RTL and which LTR.
 - **Security and operations:** Which data is sensitive? What authentication, authorization, audit, retention, privacy or compliance controls are required? Who owns hosting, secrets, backups, and recovery?
+- **Implementation mode:** Should the current agent implement every step directly, or delegate implementation to Codex, Claude Code, or Copilot while it plans, reviews and commits? Ask this in the first batch; recommend direct implementation unless the user wants delegation.
 - **Packages and constraints:** Which libraries or versions are required or forbidden? What existing stack, budget, deadline, team capacity, performance goal, code, or infrastructure must be preserved?
 
 Do not ask for passwords, tokens, or other secrets in chat. Capture the required configuration and ownership in the plan without recording secret values.

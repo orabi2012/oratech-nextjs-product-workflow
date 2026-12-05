@@ -37,7 +37,7 @@ Data sensitivity and threat assumptions; authentication and role enforcement; se
 Environments, deployment ownership, configuration, backup and recovery, rollback approach for releases and migrations, observability, test strategy, and the quality-gate commands (lint, typecheck, test, build, migrate).
 
 ## Decisions and risks
-Confirmed decisions with reasons; assumptions to verify; open questions with their owner and the development step they block; material risks and mitigations.
+Implementation mode (direct, or delegated to Codex / Claude Code / Copilot); confirmed decisions with reasons; assumptions to verify; open questions with their owner and the development step they block; material risks and mitigations.
 
 ## Requirement coverage
 For each first-release outcome or security control, record a short ID, the development step that delivers it, and the acceptance evidence. Keep this compact; link to step specs for details.

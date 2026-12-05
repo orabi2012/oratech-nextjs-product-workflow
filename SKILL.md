@@ -2,7 +2,7 @@
 name: oratech-nextjs-product-workflow
 description: Use when planning, scaffolding, building a step of, or reviewing a product on Next.js + NestJS + Prisma/PostgreSQL, especially bilingual RTL/LTR (Arabic/English). Triggers include "plan a product", "technical plan", "scaffold the project", "implement the next step", "review this feature/PR", "add Arabic/RTL support", "deploy to a server", "cut a release", "hand over to a client". Not for isolated Next.js/React questions or other stacks (Express, Angular, Drizzle, TypeORM, non-web).
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Next.js product workflow
@@ -14,6 +14,7 @@ Make a change understandable, testable, and ready for the project's own release 
 1. Read repository instructions, current docs, package scripts, relevant code, and the working tree. Compare plans with implemented behavior.
 2. Identify the scope and any real product or policy decisions. Offer options with a recommendation when the choice is the user's.
 3. Follow the existing architecture, locales, tests, deployment flow, and contribution rules. Do not infer a client-specific product, monorepo, or branch names from this skill.
+4. **Ask the implementation mode once per project** unless the plan or repository instructions already record it: implement directly (the current agent only), or delegate implementation to Codex, Claude Code, or Copilot ([Delegation](#delegation-optional)). Recommend direct implementation when unsure. Record the answer in the plan's **Decisions and risks** and do not ask again each step; the user can change it at any time.
 
 ## Route by task
 
@@ -24,7 +25,7 @@ Make a change understandable, testable, and ready for the project's own release 
 | Feature or fix | [Step workflow](references/step-loop.md): plan, build, test, simplify, re-test, commit, next; spec from [the template](assets/step-spec-template.md) when the rules there require one |
 | Review a feature, diff, or PR | [Review workflow](references/review.md) |
 | Deploy, cut a release, or hand over to a client | [Deployment](references/deployment.md) (developer server, client package, rehearsal, workflow shape) |
-| Delegated implementation (optional) | [Delegation](#delegation-optional) |
+| Delegated implementation (optional) | [Delegation](#delegation-optional), setup and use in [delegation](references/delegation.md) |
 
 **Approval gate:** do not scaffold or implement until the user has approved the plan (status `agreed`) or the step spec. Keep working only on independent planning questions while waiting.
 
@@ -42,7 +43,7 @@ Apply a pattern only when its premise matches the project. Preserve established 
 
 ## Delegation (optional)
 
-Implement directly unless the user or repository instructions ask for delegation. If delegating, use the matching installed `*-delegate` skill from [delegate-skills](https://github.com/amElnagdy/delegate-skills) and adapt [the implementer brief](assets/implementer-brief-template.md). If that skill or CLI is unavailable, say so and offer to implement directly. Always review the diff and run the checks yourself ([review step](references/step-loop.md#3-test)). A delegated implementer never commits, pushes, or deploys; the orchestrator commits in stage 6, after the test, simplify and re-test stages.
+Follow the implementation mode chosen at project start (step 4 above); with no recorded choice, implement directly. When the developer chooses delegation, guide them through [delegation setup](references/delegation.md): pick `codex-delegate`, `claude-delegate`, or `copilot-delegate` from [delegate-skills](https://github.com/amElnagdy/delegate-skills), install it if missing, and check that its CLI is installed and signed in. Then brief the implementer with [the implementer brief](assets/implementer-brief-template.md). If setup cannot be completed, say so and offer to implement directly. Always review the diff and run the checks yourself ([review step](references/step-loop.md#3-test)). A delegated implementer never commits, pushes, or deploys; the orchestrator commits in stage 6, after the test, simplify and re-test stages.
 
 ## Use context efficiently
 
