@@ -2,6 +2,11 @@
 
 Versions are git tags (`vX.Y.Z`) with a matching GitHub Release. The installed version is in `SKILL.md` under `metadata.version`.
 
+## 1.5.0 - 2026-12-16
+
+- New `references/in-app-help.md`: help as practice demos (pictures of the product with made-up data, a spot to press, a gliding pointer), offered by a **?** button per page and role; capture script, manifest, guard tests and the rule that help follows the product.
+- `SKILL.md`: route and trigger for in-app help. `references/step-loop.md`: update the help before committing.
+
 ## 1.4.1 - 2026-12-05
 
 Addresses the skills.sh Socket ("Anomaly": transitive trust in a third-party skill installed through a generic installer) and Snyk (W012: unverifiable external dependency) findings.

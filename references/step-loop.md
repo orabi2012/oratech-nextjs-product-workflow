@@ -69,7 +69,7 @@ Run the full ladder from stage 3 again on the simplified code, not only the test
 
 ## 6. Commit
 
-Only when stage 5 is green. First update what the change makes stale: setup instructions, API or data model, the spec's **As built**, the plan's step status and requirement coverage, and the plan's **Current state** paragraph. Do not create documents just to satisfy a checklist.
+Only when stage 5 is green. First update what the change makes stale: setup instructions, the [in-app help](in-app-help.md) when the product has it, API or data model, the spec's **As built**, the plan's step status and requirement coverage, and the plan's **Current state** paragraph. Do not create documents just to satisfy a checklist.
 
 Keep the repository instruction file (`CLAUDE.md`, `AGENTS.md`) for rules that span files, commands and lessons that would bite the next session. Step details belong in the spec's **As built**; a one-line pointer to the spec is enough in the instruction file. An instruction file that grows into a per-step log is loaded into every session and buries the rules. When a lesson is learned (a trap, a flaky cause, a tool quirk), record it once where the next agent will read it before repeating the mistake. Record decisions the user takes with their date, where the affected rule lives.
 

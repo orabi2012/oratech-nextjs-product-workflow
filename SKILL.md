@@ -1,8 +1,8 @@
 ---
 name: oratech-nextjs-product-workflow
-description: Use when planning, scaffolding, building a step of, or reviewing a product on Next.js + NestJS + Prisma/PostgreSQL, especially bilingual RTL/LTR (Arabic/English). Triggers include "plan a product", "technical plan", "scaffold the project", "implement the next step", "review this feature/PR", "add Arabic/RTL support", "deploy to a server", "cut a release", "hand over to a client". Not for isolated Next.js/React questions or other stacks (Express, Angular, Drizzle, TypeORM, non-web).
+description: Use when planning, scaffolding, building a step of, or reviewing a product on Next.js + NestJS + Prisma/PostgreSQL, especially bilingual RTL/LTR (Arabic/English). Triggers include "plan a product", "technical plan", "scaffold the project", "implement the next step", "review this feature/PR", "add Arabic/RTL support", "add in-app help" or a user guide inside the product, "deploy to a server", "cut a release", "hand over to a client". Not for isolated Next.js/React questions or other stacks (Express, Angular, Drizzle, TypeORM, non-web).
 metadata:
-  version: "1.4.1"
+  version: "1.5.0"
 ---
 
 # Next.js product workflow
@@ -23,6 +23,7 @@ Make a change understandable, testable, and ready for the project's own release 
 | New project or major rebuild | Run [technical planning](references/technical-planning.md); write the plan from [the template](assets/technical-plan-template.md) |
 | "Start the project" | Only after the plan is approved: [base scaffold](references/scaffolding.md) |
 | Feature or fix | [Step workflow](references/step-loop.md): plan, build, test, simplify, re-test, commit, next; spec from [the template](assets/step-spec-template.md) when the rules there require one |
+| In-app help: teaching users their tasks inside the product | [In-app help](references/in-app-help.md) |
 | Review a feature, diff, or PR | [Review workflow](references/review.md) |
 | Deploy, cut a release, or hand over to a client | [Deployment](references/deployment.md) (developer server, client package, rehearsal, workflow shape) |
 | Delegated implementation (optional) | [Delegation](#delegation-optional), setup and use in [delegation](references/delegation.md) |

@@ -88,6 +88,7 @@ For a new project, the suggested plan location is `docs/technical-plan.md` in th
 | [references/engineering-standards.md](references/engineering-standards.md) | Security, API, data, and operational standards |
 | [references/web-ui.md](references/web-ui.md) | Next.js UI and bilingual RTL/LTR behavior |
 | [references/testing.md](references/testing.md) | Guard tests that enforce cross-cutting rules, and Playwright run discipline |
+| [references/in-app-help.md](references/in-app-help.md) | In-app practice demos built from captured screens, per role and page |
 | [references/step-loop.md](references/step-loop.md) | Seven-stage cycle (plan, build, test, simplify, re-test, commit, next), spec rules, verification ladder |
 | [references/delegation.md](references/delegation.md) | Choosing, installing, checking and using a `*-delegate` skill |
 | [references/review.md](references/review.md) | Review workflow and report format |
