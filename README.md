@@ -42,14 +42,46 @@ The agent implements directly by default and delegates only when you explicitly 
 
 Install and sign in to the implementer CLI yourself. The agent does not install, update, or fetch delegate skills or CLIs; it checks the setup using the available read-only checks and asks you to finish any missing step. On native Windows, `claude-delegate` needs WSL2.
 
-### Use and update
+### Use
 
 | Host | Invoke with |
 | --- | --- |
 | Claude Code | `/oratech-nextjs-product-workflow` |
 | Codex | `$oratech-nextjs-product-workflow` |
 
-To update an installation managed by the Skills CLI, run `npx skills update oratech-nextjs-product-workflow` (or re-run the install command if your CLI version lacks `update`). Update the chosen delegation skill separately when needed. If a new installation does not appear, restart the host application.
+If a new installation does not appear, restart the host application.
+
+### How to update
+
+For an installation managed by the Skills CLI, review the [changelog](CHANGELOG.md) and preserve any local edits before updating. To update the copy installed in a project, run this from that project's root:
+
+```bash
+npx skills update oratech-nextjs-product-workflow -p
+```
+
+For a global installation, use:
+
+```bash
+npx skills update oratech-nextjs-product-workflow -g
+```
+
+Follow the prompts and review any security assessment shown by the CLI. If your CLI version does not support these options, consult the [Skills CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) or re-run the appropriate installation command. Update an optional delegation skill separately.
+
+To verify the installed version on Windows, run this PowerShell command from the project root for the shared project installation:
+
+```powershell
+Get-Content .agents/skills/oratech-nextjs-product-workflow/SKILL.md -TotalCount 8
+```
+
+For a global Codex installation, use:
+
+```powershell
+Get-Content "$HOME/.agents/skills/oratech-nextjs-product-workflow/SKILL.md" -TotalCount 8
+```
+
+Check `metadata.version` against the current version in this repository's `SKILL.md`. If the shared path is absent, check the installation location for your chosen agent, such as `.claude/skills/oratech-nextjs-product-workflow/SKILL.md` for a project-local Claude Code installation. Updating the installed skill does not necessarily refresh the public skills.sh page or its audit results immediately.
+
+If you installed manually, review the new release and replace the copied skill's `SKILL.md`, `references/`, and `assets/` with the corresponding files from the reviewed release. Preserve your local customizations first, and update each project or global installation you use.
 
 ### Manual installation
 
