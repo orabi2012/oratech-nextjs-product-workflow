@@ -21,7 +21,7 @@ Roles: `MEMBER`, `LIBRARIAN`. Visitors can browse the catalogue only.
 Locales: Arabic (`ar`, RTL, default) and English (`en`, LTR). URL strategy: `/ar/...` and `/en/...`. Interface strings in dictionaries; book titles and authors are stored once as entered (not translated). Missing interface translation falls back to English and is logged in development. Arabic digits: Western digits in both locales. Gregorian calendar. SEO: catalogue pages localized with `hreflang`.
 
 ## Architecture
-Separate apps: Next.js web (App Router) and NestJS API, in an npm-workspaces monorepo, because a mobile client is likely later. No shared package yet; the only shared rules are DTO shapes, generated from the API's OpenAPI spec if needed later.
+Separate apps: Next.js web (App Router) and NestJS API, in an npm-workspaces monorepo, because a mobile client is likely later. Database: PostgreSQL (an example choice, not a requirement); the partial unique index and backup command below are PostgreSQL-specific. No shared package yet; the only shared rules are DTO shapes, generated from the API's OpenAPI spec if needed later.
 
 ## Scaffold decisions
 Layout: `apps/web`, `apps/api`, `docs/`. npm, Node LTS. Test tools: Jest (API), Vitest + Playwright (web). First runnable bilingual flow: `/ar` and `/en` starter pages with a language switch preserving the route. Baseline commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.

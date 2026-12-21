@@ -2,12 +2,14 @@
 
 Read the project's existing infrastructure and release policy first. The first sections are a checklist of decisions, not a prescribed branch or hosting setup. The later sections (developer-operated server, client-owned production, the owner walk-through and the workflow shape) describe a proven setup to adapt: branch names there are roles (staging, production), not required names, and anything the project's own policy contradicts wins.
 
-Before changing Compose files, PostgreSQL settings, backups, or Prisma deployment commands, check the selected component versions and the relevant [official documentation](official-documentation.md).
+Before changing Compose files, database settings, backups, or Prisma deployment commands, check the selected provider and component versions and the relevant [official documentation](official-documentation.md).
 
 ## Build and runtime
 
 - Build web and API images separately if they deploy separately. Generate the Prisma client during the build when package installation skips lifecycle scripts.
 - Apply schema migrations in a controlled deployment step with a backup and rollback plan. Make bootstrap or first-admin creation idempotent and keep generated credentials out of logs.
+- Select a single migration owner per deployment, with locking or orchestration that prevents concurrent attempts; do not assume starting every API replica is safe. Test the upgrade on representative restored data. During rolling deployments, verify old and new app versions both work with the intermediate schema; use expand, backfill, switch, then contract in a later release when needed.
+- Record migration compatibility with the previous application version. Rolling back an image does not undo a migration: redeploy the previous image only when it supports the current schema. Otherwise follow a rehearsed database recovery or forward-fix plan, including data loss and downtime consequences; verify backups and restore procedures before risky changes.
 - Keep secrets and environment-specific origins outside the repository. Commit an example environment file with placeholders and clear descriptions.
 - Expose only the intended public service. Restrict database and API network access, and terminate TLS at a known proxy boundary.
 - If rate limits, caches, or job state live in process memory, a single replica may be necessary. For multiple replicas, use shared state or an explicit invalidation strategy.
@@ -25,7 +27,7 @@ Use this when the developer or owner has SSH access to the server and deploys th
 
 - **One compose stack per environment**, in its own folder on the server with its own `.env` (never committed, generated secrets, mode 600) and its own Compose project name and loopback port (the exposure rules of Build and runtime apply).
 - **Deploy from the pipeline, not by hand:** after the images are published, a job copies the compose file over SSH and runs `docker compose pull` and `up -d` (server details live in a GitHub environment, not in the repository). The server logs in to the registry once with a read-only token stored in its Docker configuration.
-- **Start-up does the controlled steps:** the API entrypoint applies migrations, then the idempotent first-admin seed, then starts; a failed migration stops the container instead of serving a broken schema. Check `docker compose logs api` after every deploy.
+- **Controlled start-up:** in a verified single-instance setup, the API entrypoint may apply migrations before an idempotent first-admin seed and startup; a failed migration must prevent serving an incompatible schema. For multiple replicas or overlapping deployments, use a separate migration job with one owner and appropriate locking. Check deployment logs and readiness after each deploy.
 - **Hosting facts to check once and write down:** the trusted proxy hops and the real client address (see Proxy and external access), TLS at the proxy, and the staging site marked not indexable.
 - **Operations:** a scheduled backup with a tested restore, Docker starting on boot, the origin locked to the CDN's addresses when the origin address is exposed, and a note of who renews certificates, tokens and mail credentials.
 - **Updating by hand when the pipeline is not available:** `cd` to the folder, `docker compose pull`, `docker compose up -d`, then the readiness route and a sign-in. A rollback is the previous image reference and, only when a migration was incompatible, the verified backup.

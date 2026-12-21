@@ -1,8 +1,8 @@
 ---
 name: oratech-nextjs-product-workflow
-description: Use when planning, scaffolding, building a step of, or reviewing a product on Next.js + NestJS + Prisma/PostgreSQL, especially bilingual RTL/LTR (Arabic/English). Triggers include "plan a product", "technical plan", "scaffold the project", "implement the next step", "review this feature/PR", "add Arabic/RTL support", "add in-app help" or a user guide inside the product, "deploy to a server", "cut a release", "hand over to a client". Not for isolated Next.js/React questions or other stacks (Express, Angular, Drizzle, TypeORM, non-web).
+description: Use when planning, scaffolding, building a step of, or reviewing a product on Next.js + NestJS + Prisma with PostgreSQL or MySQL, especially bilingual RTL/LTR (Arabic/English). Triggers include "plan a product", "technical plan", "scaffold the project", "implement the next step", "review this feature/PR", "add Arabic/RTL support", "add in-app help" or a user guide inside the product, "deploy to a server", "cut a release", "hand over to a client". Not for isolated Next.js/React questions or other stacks (Express, Angular, Drizzle, TypeORM, non-web).
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Next.js product workflow
@@ -14,7 +14,7 @@ Make a change understandable, testable, and ready for the project's own release 
 1. Read repository instructions, current docs, package scripts, relevant code, and the working tree. Compare plans with implemented behavior.
 2. Identify the scope and any real product or policy decisions. Offer options with a recommendation when the choice is the user's.
 3. Follow the existing architecture, locales, tests, deployment flow, and contribution rules. Do not infer a client-specific product, monorepo, or branch names from this skill.
-4. **Ask the implementation mode once per project** unless the plan or repository instructions already record it: implement directly (the current agent only), or delegate implementation to Codex, Claude Code, or Copilot ([Delegation](#delegation-optional)). Recommend direct implementation when unsure. Record the answer in the plan's **Decisions and risks** and do not ask again each step; the user can change it at any time.
+4. Implement directly by default. Use delegated implementation only when the user explicitly requests it; record that choice in the plan's **Decisions and risks**. The user can change the mode at any time. See [Delegation](#delegation-optional).
 
 ## Route by task
 
@@ -33,18 +33,20 @@ Make a change understandable, testable, and ready for the project's own release 
 ## Read when
 
 - [Architecture](references/architecture.md): designing modules, shared rules, auth, data, workflows, integrations.
+- [Database choices](references/database.md): selecting PostgreSQL or MySQL, provider-specific behavior, migrations, and recovery.
 - [Engineering standards](references/engineering-standards.md): code structure, data, API, and error behavior.
 - [Security checklist](references/security-checklist.md): implementing or reviewing anything that touches auth, input, secrets, uploads, headers, dependencies, or Prisma migrations.
 - [Web UI](references/web-ui.md): Next.js screens, URL state, accessibility, bilingual RTL/LTR, dark theme, browser checks.
+- [Design and motion](references/design-motion.md): visual direction, reusable UI patterns, prototypes, animation, and visual review.
 - [Testing](references/testing.md): adding a route, page, query or rule that must hold everywhere (guard tests), or writing and running browser tests.
 - [Deployment](references/deployment.md): CI, containers, environment configuration, release and client-handover work only.
-- [Official documentation](references/official-documentation.md): scaffolding, dependency changes, or version-sensitive Next.js, NestJS, Prisma, Docker, PostgreSQL behavior.
+- [Official documentation](references/official-documentation.md): scaffolding, dependency changes, or version-sensitive Next.js, NestJS, Prisma, Docker, or database behavior.
 
 Apply a pattern only when its premise matches the project. Preserve established contracts; add no infrastructure for a hypothetical future use.
 
 ## Delegation (optional)
 
-Follow the implementation mode chosen at project start (step 4 above); with no recorded choice, implement directly. When the developer chooses delegation, follow [delegation](references/delegation.md): confirm the matching `codex-delegate`, `claude-delegate`, or `copilot-delegate` skill the developer has reviewed and installed is present and its CLI is signed in, using read-only checks only. Never install, update, or fetch a delegate skill or CLI yourself; installation is the developer's step, described in the README. Then brief the implementer with [the implementer brief](assets/implementer-brief-template.md). If a check fails, say which one and offer to implement directly. Always review the diff and run the checks yourself ([review step](references/step-loop.md#3-test)). A delegated implementer never commits, pushes, or deploys; the orchestrator commits in stage 6, after the test, simplify and re-test stages.
+When the user explicitly requests delegation, follow [delegation](references/delegation.md): check that the matching skill the developer reviewed and installed is present and run the available read-only CLI checks. Never install, update, or fetch a delegate skill or CLI yourself; installation is the developer's step, described in the README. Then brief the implementer with [the implementer brief](assets/implementer-brief-template.md). If a check fails, say which one and offer to implement directly. Always review the diff and run the checks yourself ([review step](references/step-loop.md#3-test)). A delegated implementer never commits, pushes, or deploys; the orchestrator commits in stage 6, after the test, simplify and re-test stages.
 
 ## Use context efficiently
 

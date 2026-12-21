@@ -2,6 +2,8 @@
 
 Use the project's component library and design system. For a bilingual product, treat locale and direction as part of every screen's behavior. Arabic (RTL) and English (LTR) are examples; configure the actual language pair for the project.
 
+For visual direction, reusable components, and motion decisions, see [design and motion](design-motion.md).
+
 ## Locale contract
 
 - Define supported locales, default locale, URL strategy, translation ownership, and missing-translation behavior. With App Router, a locale route segment such as `app/[locale]/` is one option; adapt to existing routing. Keep a direct link to a page stable and shareable.
@@ -41,7 +43,7 @@ Use the project's component library and design system. For a bilingual product, 
 - Aim for the accessibility standard the product requires; WCAG 2.2 AA is a useful baseline. Prefer semantic controls, visible focus, labels, keyboard access, reduced-motion support, and more than color alone to convey status.
 - Contrast: at least 4.5:1 for body text and 3:1 for large text and UI boundaries, in light and dark themes. Unit-test the contrast of the token pairs the theme uses.
 - Use one focus-ring mechanism: a global `:focus-visible` rule reading a CSS variable that a surface class switches (dark ring on light surfaces, light ring on dark ones). Do not add local focus colours. A clipped scroll strip needs padding for the ring to show.
-- Dark theme: read the theme choice from a cookie in the root layout and render `data-theme` on the server (no inline script, no flash). Separate role tokens that flip from fixed fills that do not, and give text on a fixed fill its own token; a source-scan test can forbid the classes that break in dark.
+- If dark theme is required, choose a persistence and rendering strategy compatible with the app's caching and CSP. A server-read cookie and `data-theme` are one option; account for the effect on static rendering and verify the initial appearance. Separate semantic tokens that change with the theme from fixed fills, and test contrast in each supported theme.
 - A disabled control must look disabled: one module owns the disabled look and every button style uses it; a test can forbid local `disabled:opacity` classes.
 - Every input has a programmatically associated label; errors are linked with `aria-describedby` and announced (`aria-live` or focus moved to the error summary).
 - Move focus sensibly on route change, dialog open or close, and locale switch. Provide a skip-to-content link.

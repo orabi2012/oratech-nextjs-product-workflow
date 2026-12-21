@@ -50,7 +50,7 @@ Run the project's own scripts first (`package.json`), in this order, stopping to
 
 1. Focused tests for the change: `npm test -- <path>` (or the project's runner).
 2. Types and lint: `npx tsc --noEmit` per app; `npm run lint`.
-3. Prisma, when the schema changed: `npx prisma validate`; `npx prisma migrate dev` on a disposable local database to create the migration; read the generated SQL; `npx prisma migrate status`; `npx prisma generate`. Never run `migrate reset` or `migrate dev` against valuable data; production uses `migrate deploy`.
+3. Prisma, when the schema changed: use the installed version's documented commands to validate, generate the client, create and inspect the migration on a disposable database, and check migration status. Never run a development reset or migration-creation command against valuable data. Use the documented deployment procedure for the installed version and provider; see [database choices](database.md).
 4. Build: `npm run build` (`nest build`, `next build`).
 5. Integration and E2E: API tests against a test database; browser tests (for example Playwright) in each locale and direction when the UI changed.
 6. Dependencies, when `package.json` or the lockfile changed: `npm audit --omit=dev`. Report findings; do not auto-fix.

@@ -2,6 +2,20 @@
 
 Versions are git tags (`vX.Y.Z`) with a matching GitHub Release. The installed version is in `SKILL.md` under `metadata.version`.
 
+## 1.6.0 - 2026-12-21
+
+- Support PostgreSQL or MySQL with explicit provider selection, version-aware Prisma procedures and database-specific operational guidance.
+- Add lessons on integration ownership and recovery, report scope, security evidence, brand provenance and separate identity and business states.
+- Strengthen threat planning, session revocation, outbound destination and file handling checks, and evidence-based dependency advisory triage.
+- Document role/action evidence, safe import and retry decisions, and risk-based test coverage.
+- Add visual design and motion guidance for prototypes, reusable components, accessible animation and visual review.
+- Optionally use reviewed, installed design skills for research, implementation and review; reserve independent design councils for explicit requests.
+- Scale planning, verification and handover to the operating profile and risks; clarify when cache, CSP and theme choices apply.
+- Distinguish best-effort effects from transactional outbox delivery, and specify migration ownership and rollback compatibility.
+- Default to direct implementation; use delegation only when the user explicitly requests it.
+- Strengthen the delegate skill trust boundary and clarify which read-only checks establish CLI availability versus sign-in status.
+- Replace the third-party delegate repository link and moving-branch installation example with source review and version-pinning guidance.
+
 ## 1.5.0 - 2026-12-16
 
 - New `references/in-app-help.md`: help as practice demos (pictures of the product with made-up data, a spot to press, a gliding pointer), offered by a **?** button per page and role; capture script, manifest, guard tests and the rule that help follows the product.

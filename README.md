@@ -1,8 +1,22 @@
 # Oratech Next.js Product Workflow
 
-A reusable agent skill for planning, scaffolding, building, and reviewing products that use Next.js, NestJS, Prisma, and PostgreSQL. It also covers bilingual interfaces with RTL and LTR layouts.
+A reusable agent skill for planning, scaffolding, building, and reviewing products that use Next.js, NestJS, and Prisma with PostgreSQL or MySQL. It also covers bilingual interfaces with RTL and LTR layouts.
 
 License: [MIT](LICENSE). Last reviewed: 2026-12.
+
+The current skill version is recorded in [SKILL.md](SKILL.md); see the [changelog](CHANGELOG.md) for release notes.
+
+## Why use it?
+
+The skill gives your agent a repeatable product workflow, from the first requirements conversation through implementation, review, and handover. It helps you:
+
+- Turn an idea into an agreed plan with clear outcomes, decisions, roles, and evidence of completion.
+- Build in manageable steps that follow the project's existing architecture and conventions.
+- Account for security, Arabic RTL and English LTR, design, accessibility, integrations, and tests when they matter.
+- Carry lessons from real product work into imports, exports, synchronization, deployment, and client handover.
+- Keep the user in control of consequential product decisions while the agent implements directly by default.
+
+The skill is guidance for the agent, not a guarantee of security or a replacement for project-specific review and testing.
 
 ## Installation
 
@@ -22,17 +36,11 @@ The repository contains one skill at its root. The installed folder must contain
 
 ### Optional: delegated implementation
 
-The workflow works without any delegation skill; the agent implements directly. To delegate implementation, install a `*-delegate` skill from the third-party [delegate-skills](https://github.com/amElnagdy/delegate-skills) repository for the implementer your team uses (`codex-delegate`, `claude-delegate`, or `copilot-delegate`). For example, for Codex:
+The agent implements directly by default and delegates only when you explicitly request it. Delegation requires a compatible, separately installed `codex-delegate`, `claude-delegate`, or `copilot-delegate` skill and its implementer CLI.
 
-```bash
-npx skills add amElnagdy/delegate-skills --skill codex-delegate -g
-```
+**Version and trust.** Delegate skills are third-party code, and their CLIs can write to your working tree. Choose a source you trust, review the skill and its dependencies, and install a specific reviewed commit or version. Check the installed version and the CLI's requirements before use; review updates before installing them. Select the same host and scope as this workflow skill.
 
-Select the same orchestrating host and scope used for this workflow skill. Omit `-g` from both install commands for a project-only setup. Each delegate skill needs its own implementer CLI installed and authenticated, plus Git; see the delegate-skills README for the current Node.js requirement. Install `delegate-setup` only if the team wants its fleet configuration.
-
-**Version and trust.** Delegate skills are third-party code maintained outside this repository, and their CLIs can write to your working tree. Install one only after reviewing it. This workflow was last checked against delegate-skills commit `8ef0210` (2026-10-07). The command above installs the repository's default branch, which can change. To pin a version, clone the repository, check out the commit you reviewed, and install from the checkout (confirm your Skills CLI version supports a local path source). `npx skills update` moves an installed delegate skill to the latest default branch, so review it again before updating it.
-
-The agent does not install or update delegate skills or implementer CLIs. It only checks that the one you installed is present and signed in, and asks you to finish any missing step. Install and sign in to the implementer CLI yourself: for example `npm i -g @openai/codex` then `codex login` for Codex, or `npm install -g @github/copilot` (Node 22+) then `copilot login` for Copilot. On native Windows, `claude-delegate` needs WSL2.
+Install and sign in to the implementer CLI yourself. The agent does not install, update, or fetch delegate skills or CLIs; it checks the setup using the available read-only checks and asks you to finish any missing step. On native Windows, `claude-delegate` needs WSL2.
 
 ### Use and update
 
@@ -56,22 +64,59 @@ Keep the folder name and the `name` in `SKILL.md` identical. For a project insta
 
 ## When to use it
 
-Use this skill when starting a product on this stack, turning a product idea into a technical plan, creating the base project scaffold, implementing a development step, or reviewing a feature or pull request. It is not meant for isolated Next.js or React questions, or for projects on other stacks. The skill starts with the project's own requirements and conventions; it does not impose a fixed product or repository layout.
+Use it for a product or substantial feature on this stack, especially when the work spans requirements, data, API, UI, permissions, or operations:
 
-Example requests:
+| Stage | Use it to |
+| --- | --- |
+| New idea | Interview you, identify decisions and risks, and prepare a technical plan. |
+| Starting implementation | Create a scaffold from the approved plan. |
+| Feature or fix | Scope, implement, and verify a development step in an existing product. |
+| UI and UX | Design or review a screen in the context of the product, including responsive layouts, RTL/LTR, and motion when relevant. |
+| Review | Check a feature or PR against its requirements, security boundaries, and relevant tests. |
+| Release or handover | Plan deployment, migration, recovery, and the client operator's handover. |
 
-- "Use `oratech-nextjs-product-workflow` to interview me and prepare a technical plan for this product."
-- "Create the base scaffold from the approved technical plan."
-- "Implement the next development step, including Arabic RTL and English LTR behavior."
-- "Review this PR against the plan and run the relevant checks."
+For an isolated React question, a small CSS change, or a project on a different stack, use a more focused skill instead.
+
+## How to use it
+
+After [installation](#installation), invoke the skill in your agent and describe the outcome you want. You can write the request in Arabic or English.
+
+For Codex:
+
+```text
+$oratech-nextjs-product-workflow
+
+I want to build an event management product. Ask me the important
+questions and prepare a technical plan before implementation.
+```
+
+For Claude Code:
+
+```text
+/oratech-nextjs-product-workflow
+
+Review the project and implement the next agreed development step.
+```
+
+Other examples:
+
+- **Scaffold:** “Create the base scaffold from the approved plan.”
+- **Feature:** “Add an Excel import with a preview, error report, and role-based access.”
+- **Design:** “Design the registration page for the existing brand and check mobile and RTL.”
+- **Review:** “Review this feature for authorization, security, and relevant tests.”
+- **Handover:** “Prepare a deployment and handover plan, including backup and restore verification.”
+
+The agent implements directly unless you explicitly request delegation. For a new project or a step that requires a specification, approve the plan or step specification before implementation. Design and delegation skills are optional and used only when available and relevant.
 
 ## How it works
 
 1. Inspect the repository and any existing brief or plan.
-2. Ask focused questions about decisions that affect the architecture or next step.
-3. Record the technical plan, including security controls, chosen packages, language behavior, and verifiable development steps.
-4. When asked to start implementation, create a working scaffold or implement the selected step.
-5. Run the verification checks and update the plan to reflect what was built.
+2. Ask focused questions about decisions that affect the architecture or next step, and scale the approach to the product's risks and operating environment.
+3. Record the technical plan, including role and data boundaries, integration ownership, security controls, chosen packages, language behavior, and verifiable development steps.
+4. When asked to start implementation, create a working scaffold or implement the selected step. For UI work, establish a visual direction and review the rendered result, including RTL/LTR and motion where relevant.
+5. Run risk-appropriate verification and the project's required checks; update the plan to reflect what was built.
+
+The workflow covers secure imports and role-scoped exports, session and outbound-connection security, resilient integration and migration decisions, and deployment or client handover when applicable. Complementary design skills may be used when already installed and relevant; they are optional.
 
 Planning and scaffolding stop for your approval of the plan before any code is generated.
 
@@ -85,8 +130,10 @@ For a new project, the suggested plan location is `docs/technical-plan.md` in th
 | [references/technical-planning.md](references/technical-planning.md) | Planning interview and development-step guidance |
 | [references/scaffolding.md](references/scaffolding.md) | Base scaffold guidance |
 | [references/architecture.md](references/architecture.md) | Application, data, and integration decisions |
+| [references/database.md](references/database.md) | PostgreSQL and MySQL selection, provider-specific behavior, migrations and recovery |
 | [references/engineering-standards.md](references/engineering-standards.md) | Security, API, data, and operational standards |
 | [references/web-ui.md](references/web-ui.md) | Next.js UI and bilingual RTL/LTR behavior |
+| [references/design-motion.md](references/design-motion.md) | Visual direction, motion, visual review and optional complementary design skills |
 | [references/testing.md](references/testing.md) | Guard tests that enforce cross-cutting rules, and Playwright run discipline |
 | [references/in-app-help.md](references/in-app-help.md) | In-app practice demos built from captured screens, per role and page |
 | [references/step-loop.md](references/step-loop.md) | Seven-stage cycle (plan, build, test, simplify, re-test, commit, next), spec rules, verification ladder |

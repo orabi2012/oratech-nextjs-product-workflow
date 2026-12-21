@@ -16,12 +16,16 @@ Use this for a new product or major rebuild. The plan is the source for developm
 Ask adaptively, not as a fixed questionnaire. A useful opening is: **Who will use the first release, and what must each user be able to complete from start to finish?** Then cover the gaps that affect design:
 
 - **Scope:** Which outcomes are required for the first release, and which can wait? What existing process or product is being replaced?
+- **Operating profile:** Is this a disposable prototype, an internal application, or a client-operated production product? Record the actual data sensitivity, availability needs, deployment ownership, and consequences of failure. A prototype using real or sensitive data still needs appropriate security and recovery controls; the label never waives them.
 - **Users and permissions:** Which roles exist? Who may create, review, approve, publish, administer, or view each kind of data?
+- **Authorization evidence:** For consequential actions, record a compact role/action matrix including ownership or tenant scope and state-dependent restrictions. Identify public access and exceptions explicitly. Link each boundary to positive and denial tests, including another user's or tenant's record where applicable. Recheck the matrix when roles or workflows change.
 - **Data:** What are the core records, their lifecycle, source of truth, expected volume, retention, and migration needs?
+- **Database:** Preserve an existing PostgreSQL or MySQL provider and version. For a new product, ask which is preferred if not already specified; present relevant trade-offs and record the choice, version and hosting constraints. Follow [database choices](database.md).
 - **Integrations:** Which external systems are required? Who owns credentials and retry or failure handling?
 - **Languages:** Which two locales are supported, which is the default, and must both cover interface copy, content, email, and SEO? What should happen when a translation is missing? Confirm which locale uses RTL and which LTR.
 - **Security and operations:** Which data is sensitive? What authentication, authorization, audit, retention, privacy or compliance controls are required? Who owns hosting, secrets, backups, and recovery?
-- **Implementation mode:** Should the current agent implement every step directly, or delegate implementation to Codex, Claude Code, or Copilot while it plans, reviews and commits? Ask this in the first batch; recommend direct implementation unless the user wants delegation.
+- **Threat review:** Identify valuable data and operations, actors and trust boundaries, entry points (including uploads and outbound integrations), and plausible abuse or failure paths. Prioritize by impact and likelihood; for each material risk record its control, owner, verification and any accepted residual risk. Revisit when the architecture, data or deployment changes.
+- **Implementation mode:** Implement directly by default. If the user explicitly requests delegation, record the chosen implementer and reviewed skill version in the plan.
 - **Packages and constraints:** Which libraries or versions are required or forbidden? What existing stack, budget, deadline, team capacity, performance goal, code, or infrastructure must be preserved?
 
 Do not ask for passwords, tokens, or other secrets in chat. Capture the required configuration and ownership in the plan without recording secret values.
@@ -29,6 +33,10 @@ Do not ask for passwords, tokens, or other secrets in chat. Capture the required
 ## Plan quality check
 
 Use the repository's format or [the template](../assets/technical-plan-template.md). A plan is ready to drive steps when it identifies the first-release outcomes and exclusions, major user flows and role boundaries, bilingual behavior, data and integration contracts, architecture and direct package choices, required security controls, operational constraints, verification approach, and consequential unknowns. It does not need speculative detail for distant features.
+
+Scale the evidence and operations to the profile and risks: a disposable prototype with synthetic data may use focused checks and no release package; an internal production app needs checks and recovery suited to its users and data; a client-operated product also needs an operator handover and a rehearsed restore. Record justified omissions and revisit the profile before real data or production use. Follow existing contractual or policy requirements in every profile.
+
+Real or sensitive data requires appropriate authentication, authorization, validation, protected transport, secret handling and recovery in every environment, including prototypes and staging. Decide what applies from the data and exposure, not the environment's name; use synthetic data when those controls are not in place.
 
 ## Turn the plan into steps
 

@@ -25,7 +25,7 @@ package.json             Workspace scripts for available checks
 README.md                Setup and verification commands
 ```
 
-If the first scaffold step uses the database, place Prisma schema and migration tooling with the API or in the repository's established location and verify the connection. Otherwise, introduce Prisma in the first data step. Add `e2e/`, `deploy/`, client configuration, or shared design packages only when the plan calls for them. Do not create empty directories or placeholder modules solely to match this example.
+If the first scaffold step uses the database, configure Prisma for the PostgreSQL or MySQL provider and version selected in the plan, place its schema and migration tooling with the API or in the repository's established location, and verify the connection. Follow [database choices](database.md). Otherwise, introduce Prisma in the first data step. Add `e2e/`, `deploy/`, client configuration, or shared design packages only when the plan calls for them. Do not create empty directories or placeholder modules solely to match this example.
 
 For a bilingual RTL/LTR plan, scaffold the selected locale routing strategy, translation dictionaries or equivalent, server-rendered `lang` and `dir`, and a minimal language switch that preserves a meaningful route. Verify a starter screen in both directions. Use [the web UI rules](web-ui.md) for mixed-script content and navigation details.
 
